@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Английский с Настей | Онлайн-уроки</title>
+
+<style>
+    :root{
+        --blue:#93ABD8;
+        --beige:#FAF4CD;
+        --pink:#F3619C;
+        --yellow:#EDE986;
+        --light:#fff;
+        --dark:#333;
+    }
+
+    body{
+        font-family: "Inter", sans-serif;
+        background: var(--beige);
+        margin:0;
+        color:var(--dark);
+    }
+
+    header{
+        text-align:center;
+        padding:60px 20px;
+    }
+
+    h1{
+        font-size:42px;
+        font-weight:700;
+    }
+    p.sub{
+        margin-top:10px;
+        font-size:18px;
+    }
+
+    .container{
+        max-width:1200px;
+        margin:0 auto;
+        padding:20px 20px;
+        display:flex;
+        justify-content:center;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .card{
+        background:var(--blue);
+        border-radius:20px;
+        padding:20px;
+        color:#fff;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        transition:.3s;
+        cursor: pointer;
+    }
+    .card:hover{
+        transform:translateY(-6px);
+    }
+
+    .card img{
+        width:260px;
+        height:160px;
+        object-fit:cover;
+        border-radius:14px;
+        margin-bottom:15px;
+    }
+
+    .price{
+        font-size:22px;
+        font-weight:700;
+        margin:8px 0 16px;
+    }
+
+    button.buy{
+        border:none;
+        background:var(--yellow);
+        color:#000;
+        padding:10px 22px;
+        font-size:16px;
+        border-radius:10px;
+        cursor:pointer;
+        transition:.3s;
+    }
+    button.buy:hover{
+        transform:scale(1.05);
+    }
+
+    .modal{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.6);
+        display:none;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+        z-index:10;
+    }
+    .modal-content{
+        background:var(--light);
+        width:90%;
+        max-width:700px;
+        border-radius:20px;
+        padding:30px;
+        position:relative;
+    }
+    .close{
+        position:absolute;
+        right:20px;
+        top:16px;
+        font-size:26px;
+        cursor:pointer;
+    }
+
+    .slider{
+        position:relative;
+        overflow:hidden;
+        height:300px;
+        border-radius:14px;
+        margin-bottom:20px;
+    }
+    .slides{
+        display:flex;
+        transition:0.4s;
+    }
+    .slides img{
+        width:100%;
+        height:300px;
+        object-fit:cover;
+    }
+    .slider button{
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        background:var(--pink);
+        border:none;
+        color:#fff;
+        padding:10px 14px;
+        cursor:pointer;
+        border-radius:50%;
+        font-size:18px;
+        z-index: 2;
+    }
+    .prev{ left:10px; }
+    .next{ right:10px; }
+
+    .modal h2{
+        margin-bottom:10px;
+    }
+    .modal .price{
+        margin-top:10px;
+        font-size:24px;
+        color:var(--pink);
+    }
+    
+    .description {
+        margin: 15px 0;
+        line-height: 1.6;
+    }
+    
+    .description ul {
+        margin: 10px 0;
+        padding-left: 20px;
+    }
+    
+    .description li {
+        margin-bottom: 8px;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Онлайн-уроки английского</h1>
+    <p class="sub">Индивидуально, в парах и в мини-группах</p>
+</header>
+<section class="container">
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/47/bc/b2/47bcb219e9da26346ac94efcbc564233.jpg" alt="individual lessons">
+        <h3>Индивидуальные занятия</h3>
+        <p>60 минут фокуса только на тебе.</p>
+        <div class="price">2500 ₽</div>
+        <button class="buy" data-modal="modal1">Купить</button>
+    </div>
+
+    <div class="card" style="background:var(--pink);">
+        <img src="https://i.pinimg.com/736x/ee/c5/71/eec571be7c0daf3f377febfad63ddf51.jpg" alt="pair lessons">
+        <h3>Парные занятия</h3>
+        <p>Мотивация ×2, прогресс ×2.</p>
+        <div class="price">1800 ₽</div>
+        <button class="buy" data-modal="modal2">Купить</button>
+    </div>
+
+    <div class="card" style="background:var(--yellow); color:#000;">
+        <img src="https://i.pinimg.com/736x/5f/84/ac/5f84ac4a4d25fb7c12ccdf703c3a29b5.jpg" alt="group lessons">
+        <h3>Групповые занятия</h3>
+        <p>90 минут речи и взаимодействия.</p>
+        <div class="price">1500 ₽</div>
+        <button class="buy" data-modal="modal3">Купить</button>
+    </div>
+</section>
+
+<div class="modal" id="modal1">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="slider">
+            <div class="slides">
+                <img src="https://i.pinimg.com/736x/47/bc/b2/47bcb219e9da26346ac94efcbc564233.jpg" alt="Индивидуальные занятия 1">
+                <img src="https://i.pinimg.com/736x/8a/0b/2b/8a0b2b0e8c3c8e3e8a7b6c5d4e3f2a1c.jpg" alt="Индивидуальные занятия 2">
+                <img src="https://i.pinimg.com/736x/9c/8d/7a/9c8d7a8e6c5d4e3f2a1b0c9d8e7f6a5b.jpg" alt="Индивидуальные занятия 3">
+            </div>
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+        </div>
+        <h2>Индивидуальные занятия</h2>
+        <div class="description">
+            <p>Индивидуальные занятия - это формат, полностью сфокусированный на ваших целях и потребностях. Мы работаем над:</p>
+            <ul>
+                <li>Персональной программой, разработанной специально для вас</li>
+                <li>Темпом обучения, который подходит именно вам</li>
+                <li>Гибким расписанием, которое можно менять при необходимости</li>
+                <li>Максимумом разговорной практики и внимания преподавателя</li>
+                <li>Возможностью глубоко проработать слабые места</li>
+            </ul>
+            <p>Идеально подходит для подготовки к экзаменам, бизнес-английского или быстрого прогресса в короткие сроки.</p>
+        </div>
+        <div class="price">2500 ₽ / 60 мин</div>
+        <button class="buy">Оплатить</button>
+    </div>
+</div>
+
+<div class="modal" id="modal2">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="slider">
+            <div class="slides">
+                <img src="https://i.pinimg.com/736x/ee/c5/71/eec571be7c0daf3f377febfad63ddf51.jpg" alt="Парные занятия 1">
+                <img src="https://i.pinimg.com/736x/7b/9c/8d/7b9c8d6e5d4c3b2a1f0e9d8c7b6a5f4e.jpg" alt="Парные занятия 2">
+                <img src="https://i.pinimg.com/736x/6a/8b/9c/6a8b9c5d4e3f2a1b0c9d8e7f6a5b4c3d.jpg" alt="Парные занятия 3">
+            </div>
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+        </div>
+        <h2>Парные занятия</h2>
+        <div class="description">
+            <p>Парные занятия - это отличный баланс между индивидуальным подходом и преимуществами группового обучения:</p>
+            <ul>
+                <li>Экономия до 30% по сравнению с индивидуальными занятиями</li>
+                <li>Здоровая конкуренция и взаимная мотивация</li>
+                <li>Больше разнообразия в диалогах и обсуждениях</li>
+                <li>Возможность учиться с другом, коллегой или членом семьи</li>
+                <li>Совместные проекты и задания для лучшего закрепления материала</li>
+            </ul>
+            <p>Отлично подходит для пар, друзей или коллег с примерно одинаковым уровнем английского.</p>
+        </div>
+        <div class="price">1800 ₽ / 60 мин</div>
+        <button class="buy">Оплатить</button>
+    </div>
+</div>
+
+<div class="modal" id="modal3">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div class="slider">
+            <div class="slides">
+                <img src="https://i.pinimg.com/736x/5f/84/ac/5f84ac4a4d25fb7c12ccdf703c3a29b5.jpg" alt="Групповые занятия 1">
+                <img src="https://i.pinimg.com/736x/4e/7a/9b/4e7a9b5d4c3b2a1f0e9d8c7b6a5f4e3d.jpg" alt="Групповые занятия 2">
+                <img src="https://i.pinimg.com/736x/3d/6a/8c/3d6a8c5b4a3f2e1d0c9b8a7f6e5d4c3b.jpg" alt="Групповые занятия 3">
+            </div>
+            <button class="prev">&#10094;</button>
+            <button class="next">&#10095;</button>
+        </div>
+        <h2>Групповые занятия</h2>
+        <div class="description">
+            <p>Групповые занятия в мини-группах (3-5 человек) - это идеальный формат для развития разговорных навыков:</p>
+            <ul>
+                <li>Самая доступная цена из всех форматов</li>
+                <li>90 минут интенсивной речевой практики</li>
+                <li>Разнообразие акцентов и стилей общения</li>
+                <li>Групповые дискуссии, дебаты и ролевые игры</li>
+                <li>Поддержка маленького комьюнити единомышленников</li>
+                <li>Регулярные разговорные клубы в подарок</li>
+            </ul>
+            <p>Прекрасный выбор для тех, кто хочет преодолеть языковой барьер и научиться свободно общаться на английском.</p>
+        </div>
+        <div class="price">1500 ₽ / 90 мин</div>
+        <button class="buy">Оплатить</button>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.buy[data-modal]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.getElementById(btn.dataset.modal).style.display='flex';
+    });
+});
+
+document.querySelectorAll('.close').forEach(c=>{
+    c.addEventListener('click',()=>{
+        c.closest('.modal').style.display='none';
+    });
+});
+
+document.querySelectorAll('.modal').forEach(modal=>{
+    const container = modal.querySelector('.slides');
+    let index = 0;
+    
+    // Инициализация позиции слайдера
+    container.style.transform = `translateX(0)`;
+    
+    modal.querySelector('.next')?.addEventListener('click',()=>{
+        index = (index+1) % container.children.length;
+        container.style.transform=`translateX(-${index*100}%)`;
+    });
+    
+    modal.querySelector('.prev')?.addEventListener('click',()=>{
+        index = (index-1 + container.children.length) % container.children.length;
+        container.style.transform=`translateX(-${index*100}%)`;
+    });
+});
+
+// Закрытие модального окна при клике вне его
+document.querySelectorAll('.modal').forEach(modal=>{
+    modal.addEventListener('click',(e)=>{
+        if(e.target === modal){
+            modal.style.display='none';
+        }
+    });
+});
+</script>
+</body>
+</html>
